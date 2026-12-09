@@ -14,24 +14,18 @@
         <div class="layui-layout layui-layout-admin" id="app">
             <!-- 顶部导航 -->
             <div class="layui-header">
-                <div class="layui-logo layui-hide-xs">Hono · Layui Admin</div>
-                <ul class="layui-nav layui-layout-left">
-                    <li class="layui-nav-item layui-hide-xs"><a href="javascript:;">工作台</a></li>
-                    <li class="layui-nav-item layui-hide-xs layui-this">
-                        <a href="javascript:;">用户管理</a>
-                    </li>
-                    <li class="layui-nav-item layui-hide-xs">
-                        <a href="javascript:;">系统设置</a>
-                    </li>
-                </ul>
+                <a class="layui-logo layui-hide-xs" href="javascript:;" id="appLogo">
+                    <span id="logoText">Hono · Layui Admin</span>
+                </a>
+                <ul class="layui-nav layui-layout-left" id="topMenu"></ul>
                 <ul class="layui-nav layui-layout-right">
                     <li class="layui-nav-item">
                         <a href="javascript:;">
-                            <span class="avatar avatar-sm">H</span>
-                            Hono Admin
+                            <span class="avatar avatar-sm" id="headerAvatar">A</span>
+                            <span id="headerUserName">加载中...</span>
                         </a>
                         <dl class="layui-nav-child">
-                            <dd><a href="javascript:;">个人资料</a></dd>
+                            <dd><a href="javascript:;" data-menu-view="profile">个人资料</a></dd>
                             <dd><a href="javascript:;" id="logoutBtn">退出登录</a></dd>
                         </dl>
                     </li>
@@ -41,167 +35,507 @@
             <!-- 左侧菜单 -->
             <div class="layui-side layui-bg-black">
                 <div class="layui-side-scroll">
-                    <ul class="layui-nav layui-nav-tree" lay-filter="sideMenu">
-                        <li class="layui-nav-item layui-nav-itemed">
-                            <a href="javascript:;">数据管理</a>
-                            <dl class="layui-nav-child">
-                                <dd><a href="javascript:;" class="layui-this">用户列表</a></dd>
-                                <dd><a href="javascript:;">角色权限</a></dd>
-                                <dd><a href="javascript:;">操作日志</a></dd>
-                            </dl>
-                        </li>
-                        <li class="layui-nav-item">
-                            <a href="javascript:;">接口中心</a>
-                            <dl class="layui-nav-child">
-                                <dd><a href="/api" target="_blank">接口索引</a></dd>
-                                <dd><a href="/api/users" target="_blank">用户接口</a></dd>
-                                <dd><a href="/api/users/stats" target="_blank">统计数据</a></dd>
-                            </dl>
-                        </li>
-                    </ul>
+                    <ul class="layui-nav layui-nav-tree" lay-filter="sideMenu" id="sideMenu"></ul>
                 </div>
             </div>
 
             <!-- 内容区域 -->
             <div class="layui-body">
                 <div class="layui-fluid page-wrap">
-                    <!-- 统计卡片 -->
-                    <div class="layui-row layui-col-space15 stat-row" id="statCards">
-                        <div class="layui-col-xs6 layui-col-sm3">
-                            <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
+                    <!-- 工作台 -->
+                    <section class="view" data-view="workbench">
+                        <div class="layui-row layui-col-space15 stat-row" id="statCards">
+                            <div class="layui-col-xs6 layui-col-sm3">
+                                <div class="stat-card">
+                                    <div class="stat-skeleton">加载中...</div>
+                                </div>
+                            </div>
+                            <div class="layui-col-xs6 layui-col-sm3">
+                                <div class="stat-card">
+                                    <div class="stat-skeleton">加载中...</div>
+                                </div>
+                            </div>
+                            <div class="layui-col-xs6 layui-col-sm3">
+                                <div class="stat-card">
+                                    <div class="stat-skeleton">加载中...</div>
+                                </div>
+                            </div>
+                            <div class="layui-col-xs6 layui-col-sm3">
+                                <div class="stat-card">
+                                    <div class="stat-skeleton">加载中...</div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="layui-col-xs6 layui-col-sm3">
-                            <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
-                        </div>
-                        <div class="layui-col-xs6 layui-col-sm3">
-                            <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
-                        </div>
-                        <div class="layui-col-xs6 layui-col-sm3">
-                            <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
-                        </div>
-                    </div>
 
-                    <!-- 用户表格 -->
-                    <div class="layui-card">
-                        <div class="layui-card-header">
-                            用户列表
-                            <span class="card-sub">
-                                数据全部来自 Hono 接口，支持分页、搜索、筛选与排序
-                            </span>
+                        <div class="layui-row layui-col-space15">
+                            <div class="layui-col-md8">
+                                <div class="layui-card">
+                                    <div class="layui-card-header">近 7 天新增用户</div>
+                                    <div class="layui-card-body">
+                                        <div class="trend-chart" id="trendChart">
+                                            <div class="empty-tip">加载中...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="layui-card">
+                                    <div class="layui-card-header">
+                                        最近动态
+                                        <a
+                                            class="card-link"
+                                            data-menu-view="logs"
+                                            href="javascript:;"
+                                        >
+                                            查看全部
+                                        </a>
+                                    </div>
+                                    <div class="layui-card-body" id="recentLogs">
+                                        <div class="empty-tip">加载中...</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="layui-col-md4">
+                                <div class="layui-card">
+                                    <div class="layui-card-header">快捷操作</div>
+                                    <div class="layui-card-body quick-actions">
+                                        <button
+                                            type="button"
+                                            class="layui-btn layui-btn-fluid"
+                                            id="quickAddUser"
+                                        >
+                                            <i class="layui-icon layui-icon-add-1"></i>
+                                            新增用户
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="layui-btn layui-btn-fluid layui-btn-normal"
+                                            data-menu-view="logs"
+                                        >
+                                            <i class="layui-icon layui-icon-log"></i>
+                                            查看操作日志
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="layui-btn layui-btn-fluid layui-btn-primary"
+                                            data-menu-view="profile"
+                                        >
+                                            <i class="layui-icon layui-icon-username"></i>
+                                            个人中心
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="layui-card">
+                                    <div class="layui-card-header">部门人数分布</div>
+                                    <div class="layui-card-body" id="deptChart">
+                                        <div class="empty-tip">加载中...</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="layui-card-body">
-                            <form class="layui-form search-form" lay-filter="searchForm">
-                                <div class="layui-form-item">
-                                    <div class="layui-inline">
-                                        <label class="layui-form-label">关键词</label>
-                                        <div class="layui-input-inline">
+                    </section>
+
+                    <!-- 用户列表 -->
+                    <section class="view" data-view="users" hidden>
+                        <div class="layui-card">
+                            <div class="layui-card-header">
+                                用户列表
+                                <span class="card-sub">
+                                    数据全部来自 Hono 接口，支持分页、搜索、筛选与排序
+                                </span>
+                            </div>
+                            <div class="layui-card-body">
+                                <form class="layui-form search-form" lay-filter="searchForm">
+                                    <div class="layui-form-item">
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">关键词</label>
+                                            <div class="layui-input-inline">
+                                                <input
+                                                    type="text"
+                                                    name="keyword"
+                                                    placeholder="姓名 / 邮箱 / 手机号"
+                                                    autocomplete="off"
+                                                    class="layui-input"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">部门</label>
+                                            <div class="layui-input-inline">
+                                                <select name="department" id="searchDepartment">
+                                                    <option value="">全部部门</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">状态</label>
+                                            <div class="layui-input-inline">
+                                                <select name="status" id="searchStatus">
+                                                    <option value="">全部状态</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="layui-inline search-btns">
+                                            <button
+                                                class="layui-btn"
+                                                lay-submit
+                                                lay-filter="searchSubmit"
+                                            >
+                                                <i class="layui-icon layui-icon-search"></i>
+                                                查询
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="layui-btn layui-btn-primary"
+                                                id="resetSearch"
+                                            >
+                                                重置
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <table id="userTable" lay-filter="userTable"></table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 角色权限 -->
+                    <section class="view" data-view="roles" hidden>
+                        <div class="layui-card">
+                            <div class="layui-card-header">
+                                角色权限
+                                <span class="card-sub">
+                                    配置各角色可执行的操作，保存后写入操作日志
+                                </span>
+                            </div>
+                            <div class="layui-card-body">
+                                <div class="role-grid" id="roleCards">
+                                    <div class="empty-tip">加载中...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 操作日志 -->
+                    <section class="view" data-view="logs" hidden>
+                        <div class="layui-card">
+                            <div class="layui-card-header">
+                                操作日志
+                                <span class="card-sub">记录用户、角色与系统配置的变更</span>
+                            </div>
+                            <div class="layui-card-body">
+                                <form class="layui-form search-form" lay-filter="logFilterForm">
+                                    <div class="layui-form-item">
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">关键词</label>
+                                            <div class="layui-input-inline">
+                                                <input
+                                                    type="text"
+                                                    name="keyword"
+                                                    placeholder="操作人 / 对象 / 详情"
+                                                    autocomplete="off"
+                                                    class="layui-input"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">类型</label>
+                                            <div class="layui-input-inline">
+                                                <select name="action" id="logAction">
+                                                    <option value="">全部类型</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="layui-inline search-btns">
+                                            <button
+                                                class="layui-btn"
+                                                lay-submit
+                                                lay-filter="logSearch"
+                                            >
+                                                <i class="layui-icon layui-icon-search"></i>
+                                                查询
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="layui-btn layui-btn-primary"
+                                                id="logReset"
+                                            >
+                                                重置
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="layui-btn layui-btn-danger"
+                                                id="logClear"
+                                            >
+                                                <i class="layui-icon layui-icon-delete"></i>
+                                                清空日志
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <table id="logTable" lay-filter="logTable"></table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 系统设置 -->
+                    <section class="view" data-view="settings" hidden>
+                        <div class="layui-card">
+                            <div class="layui-card-header">
+                                系统设置
+                                <span class="card-sub">保存后立即应用到页面与接口配置</span>
+                            </div>
+                            <div class="layui-card-body">
+                                <form class="layui-form settings-form" lay-filter="settingsForm">
+                                    <div class="layui-form-item">
+                                        <label class="layui-form-label">站点名称</label>
+                                        <div class="layui-input-block">
                                             <input
                                                 type="text"
-                                                name="keyword"
-                                                placeholder="姓名 / 邮箱 / 手机号"
+                                                name="siteName"
+                                                lay-verify="required"
+                                                placeholder="请输入站点名称"
                                                 autocomplete="off"
                                                 class="layui-input"
                                             />
                                         </div>
                                     </div>
-                                    <div class="layui-inline">
-                                        <label class="layui-form-label">部门</label>
-                                        <div class="layui-input-inline">
-                                            <select name="department" id="searchDepartment">
-                                                <option value="">全部部门</option>
-                                            </select>
+                                    <div class="layui-form-item">
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">默认分页</label>
+                                            <div class="layui-input-inline">
+                                                <select name="defaultPageSize">
+                                                    <option value="10">10 条 / 页</option>
+                                                    <option value="20">20 条 / 页</option>
+                                                    <option value="50">50 条 / 页</option>
+                                                    <option value="100">100 条 / 页</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="layui-inline">
+                                            <label class="layui-form-label">通知邮箱</label>
+                                            <div class="layui-input-inline">
+                                                <input
+                                                    type="text"
+                                                    name="noticeEmail"
+                                                    lay-verify="email"
+                                                    placeholder="用于接收系统通知"
+                                                    autocomplete="off"
+                                                    class="layui-input"
+                                                />
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="layui-inline">
-                                        <label class="layui-form-label">状态</label>
-                                        <div class="layui-input-inline">
-                                            <select name="status" id="searchStatus">
-                                                <option value="">全部状态</option>
-                                            </select>
+                                    <div class="layui-form-item">
+                                        <label class="layui-form-label">页脚文案</label>
+                                        <div class="layui-input-block">
+                                            <input
+                                                type="text"
+                                                name="footerText"
+                                                placeholder="显示在页面底部"
+                                                autocomplete="off"
+                                                class="layui-input"
+                                            />
                                         </div>
                                     </div>
-                                    <div class="layui-inline search-btns">
-                                        <button
-                                            class="layui-btn"
-                                            lay-submit
-                                            lay-filter="searchSubmit"
-                                        >
-                                            <i class="layui-icon layui-icon-search"></i>
-                                            查询
-                                        </button>
-                                        <button
-                                            type="button"
-                                            class="layui-btn layui-btn-primary"
-                                            id="resetSearch"
-                                        >
-                                            重置
-                                        </button>
+                                    <div class="layui-form-item">
+                                        <label class="layui-form-label">功能开关</label>
+                                        <div class="layui-input-block switch-row">
+                                            <input
+                                                type="checkbox"
+                                                name="enableRegister"
+                                                lay-skin="switch"
+                                                lay-text="开启|关闭"
+                                            />
+                                            <span class="switch-label">开放注册</span>
+                                            <input
+                                                type="checkbox"
+                                                name="maintenanceMode"
+                                                lay-skin="switch"
+                                                lay-text="开启|关闭"
+                                            />
+                                            <span class="switch-label">维护模式</span>
+                                        </div>
+                                    </div>
+                                    <div class="layui-form-item">
+                                        <div class="layui-input-block">
+                                            <button
+                                                class="layui-btn"
+                                                lay-submit
+                                                lay-filter="saveSettings"
+                                            >
+                                                保存设置
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="layui-btn layui-btn-primary"
+                                                id="resetSettings"
+                                            >
+                                                恢复默认
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 个人中心 -->
+                    <section class="view" data-view="profile" hidden>
+                        <div class="layui-row layui-col-space15">
+                            <div class="layui-col-md4">
+                                <div class="layui-card">
+                                    <div class="layui-card-body profile-card">
+                                        <div class="profile-avatar" id="profileAvatar">A</div>
+                                        <div class="profile-name" id="profileName">加载中...</div>
+                                        <div class="profile-role" id="profileRole"></div>
+                                        <div class="profile-bio" id="profileBio"></div>
+                                        <ul class="profile-meta" id="profileMeta"></ul>
                                     </div>
                                 </div>
-                            </form>
+                            </div>
+                            <div class="layui-col-md8">
+                                <div class="layui-card">
+                                    <div class="layui-card-header">基本资料</div>
+                                    <div class="layui-card-body">
+                                        <form
+                                            class="layui-form profile-form"
+                                            lay-filter="profileForm"
+                                        >
+                                            <div class="layui-form-item">
+                                                <div class="layui-inline">
+                                                    <label class="layui-form-label">姓名</label>
+                                                    <div class="layui-input-inline">
+                                                        <input
+                                                            type="text"
+                                                            name="name"
+                                                            lay-verify="required"
+                                                            autocomplete="off"
+                                                            class="layui-input"
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <div class="layui-inline">
+                                                    <label class="layui-form-label">手机号</label>
+                                                    <div class="layui-input-inline">
+                                                        <input
+                                                            type="text"
+                                                            name="phone"
+                                                            lay-verify="required|phone"
+                                                            autocomplete="off"
+                                                            class="layui-input"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="layui-form-item">
+                                                <label class="layui-form-label">邮箱</label>
+                                                <div class="layui-input-block">
+                                                    <input
+                                                        type="text"
+                                                        name="email"
+                                                        lay-verify="required|email"
+                                                        autocomplete="off"
+                                                        class="layui-input"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="layui-form-item layui-form-text">
+                                                <label class="layui-form-label">个人简介</label>
+                                                <div class="layui-input-block">
+                                                    <textarea
+                                                        name="bio"
+                                                        placeholder="简单介绍一下自己"
+                                                        class="layui-textarea"
+                                                    ></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="layui-form-item">
+                                                <div class="layui-input-block">
+                                                    <button
+                                                        class="layui-btn"
+                                                        lay-submit
+                                                        lay-filter="saveProfile"
+                                                    >
+                                                        保存资料
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
 
-                            <table id="userTable" lay-filter="userTable"></table>
-                        </div>
-                    </div>
-
-                    <div class="layui-row layui-col-space15">
-                        <div class="layui-col-md7">
-                            <div class="layui-card">
-                                <div class="layui-card-header">部门人数分布</div>
-                                <div class="layui-card-body" id="deptChart">
-                                    <div class="empty-tip">加载中...</div>
+                                <div class="layui-card">
+                                    <div class="layui-card-header">修改密码</div>
+                                    <div class="layui-card-body">
+                                        <form
+                                            class="layui-form profile-form"
+                                            lay-filter="passwordForm"
+                                        >
+                                            <div class="layui-form-item">
+                                                <label class="layui-form-label">原密码</label>
+                                                <div class="layui-input-block">
+                                                    <input
+                                                        type="password"
+                                                        name="oldPassword"
+                                                        lay-verify="required"
+                                                        placeholder="请输入当前密码"
+                                                        autocomplete="current-password"
+                                                        class="layui-input"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div class="layui-form-item">
+                                                <div class="layui-inline">
+                                                    <label class="layui-form-label">新密码</label>
+                                                    <div class="layui-input-inline">
+                                                        <input
+                                                            type="password"
+                                                            name="newPassword"
+                                                            lay-verify="required"
+                                                            placeholder="至少 6 位"
+                                                            autocomplete="new-password"
+                                                            class="layui-input"
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <div class="layui-inline">
+                                                    <label class="layui-form-label">确认密码</label>
+                                                    <div class="layui-input-inline">
+                                                        <input
+                                                            type="password"
+                                                            name="confirmPassword"
+                                                            lay-verify="required"
+                                                            placeholder="再次输入新密码"
+                                                            autocomplete="new-password"
+                                                            class="layui-input"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="layui-form-item">
+                                                <div class="layui-input-block">
+                                                    <button
+                                                        class="layui-btn layui-btn-normal"
+                                                        lay-submit
+                                                        lay-filter="savePassword"
+                                                    >
+                                                        修改密码
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="layui-col-md5">
-                            <div class="layui-card">
-                                <div class="layui-card-header">接口说明</div>
-                                <div class="layui-card-body">
-                                    <ul class="api-list">
-                                        <li>
-                                            <span class="method get">GET</span>
-                                            <code>/api/users</code>
-                                            <em>列表 · 分页/搜索/排序</em>
-                                        </li>
-                                        <li>
-                                            <span class="method get">GET</span>
-                                            <code>/api/users/stats</code>
-                                            <em>统计数据</em>
-                                        </li>
-                                        <li>
-                                            <span class="method get">GET</span>
-                                            <code>/api/users/options</code>
-                                            <em>下拉选项</em>
-                                        </li>
-                                        <li>
-                                            <span class="method post">POST</span>
-                                            <code>/api/users</code>
-                                            <em>新增用户</em>
-                                        </li>
-                                        <li>
-                                            <span class="method put">PUT</span>
-                                            <code>/api/users/:id</code>
-                                            <em>更新用户</em>
-                                        </li>
-                                        <li>
-                                            <span class="method patch">PATCH</span>
-                                            <code>/api/users/:id/status</code>
-                                            <em>启用/禁用</em>
-                                        </li>
-                                        <li>
-                                            <span class="method delete">DELETE</span>
-                                            <code>/api/users/:id</code>
-                                            <em>删除用户</em>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    </section>
                 </div>
             </div>
 
-            <div class="layui-footer">Hono + Layui 前后端联动示例 · 数据由服务端动态生成与维护</div>
+            <div class="layui-footer" id="appFooter">
+                Hono + Layui 前后端联动示例 · 数据由服务端动态生成与维护
+            </div>
         </div>
 
         <!-- 表格头部工具栏 -->
@@ -314,6 +648,49 @@
                 </div>
                 <button type="submit" lay-submit lay-filter="saveUser" class="layui-hide">
                     保存
+                </button>
+            </form>
+        </script>
+
+        <!-- 登录表单 -->
+        <script type="text/html" id="loginTpl">
+            <form class="layui-form login-form" lay-filter="loginForm">
+                <div class="login-brand">
+                    <span class="avatar avatar-sm">H</span>
+                    <div>
+                        <div class="login-title">Hono Admin</div>
+                        <div class="login-sub">演示环境登录</div>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">账号</label>
+                    <div class="layui-input-block">
+                        <input
+                            type="text"
+                            name="username"
+                            value="admin"
+                            lay-verify="required"
+                            autocomplete="username"
+                            class="layui-input"
+                        />
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">密码</label>
+                    <div class="layui-input-block">
+                        <input
+                            type="password"
+                            name="password"
+                            lay-verify="required"
+                            placeholder="请输入密码"
+                            autocomplete="current-password"
+                            class="layui-input"
+                        />
+                    </div>
+                </div>
+                <div class="login-tip">演示账号：admin，初始密码：admin123</div>
+                <button type="submit" lay-submit lay-filter="loginSubmit" class="layui-hide">
+                    登录
                 </button>
             </form>
         </script>

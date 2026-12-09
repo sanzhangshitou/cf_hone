@@ -1,4 +1,4 @@
-import { Hono, type Context } from 'hono'
+import { Hono } from 'hono'
 import {
     DEPARTMENTS,
     ROLES,
@@ -14,31 +14,13 @@ import {
     validateUserInput,
     type UserStatus
 } from '../store'
+import { fail, ok, parseId, readJson, readPagination } from './helpers'
 
 const users = new Hono()
 
-const ok = (c: Context, data: unknown, msg = 'success') => c.json({ code: 200, msg, data })
-const fail = (c: Context, msg: string, code: 400 | 404 | 500 = 400) =>
-    c.json({ code, msg, data: null }, code)
-
-const parseId = (value: string | undefined): number | null => {
-    const id = Number(value)
-    return Number.isInteger(id) && id > 0 ? id : null
-}
-
-async function readJson(c: Context): Promise<Record<string, unknown> | null> {
-    try {
-        const body = await c.req.json()
-        return body && typeof body === 'object' && !Array.isArray(body) ? body : null
-    } catch {
-        return null
-    }
-}
-
 // 列表：分页 / 关键词 / 部门 / 状态 / 排序
 users.get('/', (c) => {
-    const page = Math.max(1, Number(c.req.query('page')) || 1)
-    const limit = Math.min(100, Math.max(1, Number(c.req.query('limit')) || 10))
+    const { page, limit } = readPagination(c)
 
     const result = listUsers({
         page,

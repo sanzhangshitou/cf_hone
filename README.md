@@ -1,6 +1,6 @@
 # Hono + Layui 用户管理示例
 
-基于 **Cloudflare Workers + Hono + Layui** 的前后端联动示例：后端提供完整的用户 CRUD 接口，前端使用 Layui 表格 / 表单 / 弹窗实现增删改查、搜索、分页、排序与统计。
+基于 **Cloudflare Workers + Hono + Layui** 的前后端联动示例：后端提供用户、角色、日志、设置与个人资料接口，前端使用 Layui 实现动态菜单、工作台、用户 CRUD、角色权限配置、操作日志、系统设置与个人中心。
 
 ## 快速开始
 
@@ -10,6 +10,8 @@ npm run dev
 ```
 
 浏览器打开终端输出的地址（默认 `http://127.0.0.1:8787`）。
+
+演示账号：`admin` / `admin123`。登录状态、系统设置与业务数据均保存在 Worker 内存中，实例重启后重置。
 
 ```bash
 npm run deploy
@@ -33,31 +35,52 @@ npm run deploy
 
 ## 功能
 
-- 统计卡片：用户总数、启用 / 禁用数、平均评分（实时读取接口）
-- 用户表格：服务端分页、关键词搜索、部门 / 状态筛选、按 ID / 评分 / 创建时间排序
-- 新增 / 编辑：Layui 弹窗表单，前后端双重校验，部门 / 角色选项来自接口
-- 启用 / 禁用、单条删除、批量删除
-- 部门人数分布，随数据变化自动刷新
+- 动态菜单：菜单由 `/api/menus` 返回，顶部导航、侧边栏与视图切换联动，支持 URL hash 定位
+- 工作台：统计卡片、近 7 天新增趋势、部门分布、最近动态与快捷操作
+- 用户管理：服务端分页、关键词搜索、部门 / 状态筛选、排序、新增 / 编辑、启用 / 禁用、单条 / 批量删除
+- 角色权限：角色用户数统计、权限分组勾选与保存，操作写入日志
+- 操作日志：按关键词 / 类型筛选，支持分页、导出、打印与清空
+- 系统设置：站点名称、默认分页、通知邮箱、页脚文案与功能开关，保存后即时生效
+- 个人中心：查看与修改资料、修改密码，顶部用户信息同步更新
+- 登录 / 退出：退出后弹出登录框，使用演示账号重新登录
+- 统计卡片支持点击跳转到对应用户筛选
 - 数据由 `@faker-js/faker` 在服务端动态生成，保存在 Worker 内存中；实例重启后重置
+
+> 角色权限用于演示配置流程，当前未接入真实鉴权；生产环境可结合 Cloudflare Access / D1 等方案实现。
 
 ## 接口
 
 统一返回结构：`{ code: 200, msg: 'success', data: ... }`。
 
-| 方法   | 路径                      | 说明                                                                                |
-| ------ | ------------------------- | ----------------------------------------------------------------------------------- |
-| GET    | `/api`                    | 接口索引                                                                            |
-| GET    | `/api/health`             | 健康检查                                                                            |
-| GET    | `/api/faker`              | 随机生成一条用户数据                                                                |
-| GET    | `/api/users`              | 用户列表，支持 `page`、`limit`、`keyword`、`department`、`status`、`field`、`order` |
-| GET    | `/api/users/stats`        | 统计数据与部门分布                                                                  |
-| GET    | `/api/users/options`      | 部门 / 角色 / 状态选项                                                              |
-| GET    | `/api/users/:id`          | 用户详情                                                                            |
-| POST   | `/api/users`              | 新增用户                                                                            |
-| PUT    | `/api/users/:id`          | 更新用户                                                                            |
-| PATCH  | `/api/users/:id/status`   | 启用 / 禁用，body：`{ "status": 0 \| 1 }`                                           |
-| DELETE | `/api/users/:id`          | 删除用户                                                                            |
-| POST   | `/api/users/batch-delete` | 批量删除，body：`{ "ids": [1, 2] }`                                                 |
+| 方法   | 路径                         | 说明                                                                                |
+| ------ | ---------------------------- | ----------------------------------------------------------------------------------- |
+| GET    | `/api`                       | 接口索引                                                                            |
+| GET    | `/api/health`                | 健康检查                                                                            |
+| GET    | `/api/faker`                 | 随机生成一条用户数据                                                                |
+| GET    | `/api/users`                 | 用户列表，支持 `page`、`limit`、`keyword`、`department`、`status`、`field`、`order` |
+| GET    | `/api/users/stats`           | 统计数据与部门分布                                                                  |
+| GET    | `/api/users/options`         | 部门 / 角色 / 状态选项                                                              |
+| GET    | `/api/users/:id`             | 用户详情                                                                            |
+| POST   | `/api/users`                 | 新增用户                                                                            |
+| PUT    | `/api/users/:id`             | 更新用户                                                                            |
+| PATCH  | `/api/users/:id/status`      | 启用 / 禁用，body：`{ "status": 0 \| 1 }`                                           |
+| DELETE | `/api/users/:id`             | 删除用户                                                                            |
+| POST   | `/api/users/batch-delete`    | 批量删除，body：`{ "ids": [1, 2] }`                                                 |
+| GET    | `/api/menus`                 | 动态菜单（顶部 + 侧边）                                                             |
+| GET    | `/api/dashboard`             | 工作台统计、趋势与最近动态                                                          |
+| GET    | `/api/roles`                 | 角色列表、用户数与权限分组                                                          |
+| PUT    | `/api/roles/:id/permissions` | 保存角色权限，body：`{ "permissions": ["user:view"] }`                              |
+| GET    | `/api/logs`                  | 操作日志，支持 `page`、`limit`、`keyword`、`action`                                 |
+| GET    | `/api/logs/actions`          | 日志类型选项                                                                        |
+| DELETE | `/api/logs`                  | 清空操作日志                                                                        |
+| GET    | `/api/profile`               | 当前用户资料                                                                        |
+| PUT    | `/api/profile`               | 更新资料，body：`{ "name", "email", "phone", "bio" }`                               |
+| PUT    | `/api/profile/password`      | 修改密码，body：`{ "oldPassword", "newPassword" }`                                  |
+| GET    | `/api/settings`              | 系统设置与默认值                                                                    |
+| PUT    | `/api/settings`              | 保存系统设置                                                                        |
+| GET    | `/api/auth/session`          | 登录状态                                                                            |
+| POST   | `/api/auth/login`            | 登录，body：`{ "username": "admin", "password": "admin123" }`                       |
+| POST   | `/api/auth/logout`           | 退出登录                                                                            |
 
 用户字段：`name`、`email`、`phone`、`department`、`role`、`status`、`score`。
 
@@ -75,13 +98,22 @@ curl -X POST http://127.0.0.1:8787/api/users \
 
 ```txt
 src/
-  index.ts        # Hono 应用入口、接口索引、健康检查、随机数据
-  routes/users.ts # 用户 CRUD / 统计 / 选项接口
-  store.ts        # 内存数据仓库（faker 初始化 + 增删改查）
+  index.ts          # Hono 应用入口、接口索引、健康检查、随机数据
+  store.ts          # 内存数据仓库（用户 / 角色 / 日志 / 设置 / 资料）
+  routes/
+    users.ts        # 用户 CRUD / 统计 / 选项
+    dashboard.ts    # 工作台聚合数据
+    menus.ts        # 动态菜单
+    roles.ts        # 角色与权限
+    logs.ts         # 操作日志
+    settings.ts     # 系统设置
+    profile.ts      # 个人资料 / 密码
+    auth.ts         # 登录 / 退出 / 会话
+    helpers.ts      # 路由公共响应与参数解析
 public/
-  index.html      # Layui 管理页面
-  assets/app.js   # 表格、表单、弹窗与接口联动
-  assets/app.css  # 页面样式
+  index.html        # Layui 管理页面（多视图）
+  assets/app.js     # 菜单路由、表格、表单、弹窗与接口联动
+  assets/app.css    # 页面样式
 ```
 
 > 说明：示例使用 Worker 内存存储，仅用于演示；生产环境可替换为 D1 / KV / R2 等持久化方案。

@@ -341,3 +341,417 @@ body {
         display: none;
     }
 }
+
+/* 多视图切换 */
+.view[hidden] {
+    display: none !important;
+}
+
+#appLogo {
+    cursor: pointer;
+}
+
+#sideMenu .layui-icon {
+    margin-right: 6px;
+}
+
+.card-link {
+    float: right;
+    font-size: 12px;
+    font-weight: normal;
+    color: #1e9fff;
+}
+
+/* 工作台 */
+.stat-clickable {
+    cursor: pointer;
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.stat-clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.quick-actions .layui-btn {
+    margin-bottom: 10px;
+}
+
+.quick-actions .layui-btn:last-child {
+    margin-bottom: 0;
+}
+
+.quick-actions .layui-icon {
+    margin-right: 6px;
+}
+
+.trend-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 180px;
+    padding: 10px 4px 0;
+}
+
+.trend-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.trend-count {
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #5f6672;
+}
+
+.trend-bar {
+    position: relative;
+    flex: 1;
+    width: 26px;
+    border-radius: 6px;
+    background: #f5f7fa;
+    overflow: hidden;
+}
+
+.trend-bar i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #5fb8ff, #1e9fff);
+    transition: height 0.45s ease;
+}
+
+.trend-date {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #a5aab3;
+}
+
+.timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eef0f3;
+}
+
+.timeline-item:last-child {
+    border-bottom: 0;
+}
+
+.timeline-item .layui-badge {
+    flex: none;
+    margin-top: 1px;
+    margin-right: 12px;
+}
+
+.timeline-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.timeline-detail {
+    font-size: 13px;
+    line-height: 20px;
+    color: #1f2329;
+}
+
+.timeline-meta {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #a5aab3;
+}
+
+/* 角色权限 */
+.role-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.role-card {
+    flex: 1 1 320px;
+    max-width: calc(50% - 8px);
+    padding: 18px;
+    border: 1px solid #eef0f3;
+    border-radius: 8px;
+    background: #fafbfc;
+}
+
+.role-head {
+    display: flex;
+    align-items: flex-start;
+}
+
+.role-icon {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    background: linear-gradient(135deg, #1e9fff, #5fb8ff);
+}
+
+.role-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.role-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.role-desc {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 18px;
+    color: #8a919f;
+}
+
+.role-perms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0;
+    min-height: 24px;
+}
+
+.perm-tag {
+    padding: 0 8px;
+    border-radius: 10px;
+    background: #eef5ff;
+    color: #1e9fff;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.perm-tag.perm-empty {
+    background: #f5f6f8;
+    color: #a5aab3;
+}
+
+.role-actions {
+    text-align: right;
+}
+
+.role-form {
+    padding: 18px 20px 4px;
+}
+
+.role-form-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.role-form-head .role-desc {
+    margin-top: 0;
+}
+
+.perm-group {
+    margin-bottom: 14px;
+}
+
+.perm-group-title {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.perm-items .layui-form-checkbox {
+    margin-right: 14px;
+}
+
+/* 系统设置 */
+.settings-form {
+    max-width: 760px;
+    padding-top: 6px;
+}
+
+.settings-form .layui-form-label {
+    width: 90px;
+}
+
+.settings-form .layui-input-block {
+    margin-left: 120px;
+}
+
+.settings-form .layui-inline .layui-input-inline {
+    width: 200px;
+}
+
+.switch-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.switch-label {
+    margin-right: 18px;
+    font-size: 13px;
+    color: #5f6672;
+}
+
+/* 个人中心 */
+.profile-card {
+    padding: 28px 18px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #fff;
+    background: linear-gradient(135deg, #1e9fff, #16b777);
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.profile-role {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #8a919f;
+}
+
+.profile-bio {
+    margin: 14px 0 18px;
+    font-size: 13px;
+    line-height: 20px;
+    color: #5f6672;
+}
+
+.profile-meta {
+    margin: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid #eef0f3;
+    list-style: none;
+    text-align: left;
+}
+
+.profile-meta li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #5f6672;
+    word-break: break-all;
+}
+
+.profile-meta li:last-child {
+    margin-bottom: 0;
+}
+
+.profile-meta .layui-icon {
+    flex: none;
+    margin-right: 8px;
+    color: #1e9fff;
+}
+
+.profile-form {
+    max-width: 720px;
+}
+
+.profile-form .layui-form-label {
+    width: 90px;
+}
+
+.profile-form .layui-input-block {
+    margin-left: 120px;
+}
+
+.profile-form .layui-inline .layui-input-inline {
+    width: 180px;
+}
+
+/* 登录弹窗 */
+.login-form {
+    padding: 22px 24px 14px 4px;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px 20px;
+}
+
+.login-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.login-sub {
+    font-size: 12px;
+    color: #a5aab3;
+}
+
+.login-form .layui-form-label {
+    width: 56px;
+}
+
+.login-form .layui-input-block {
+    margin-left: 86px;
+}
+
+.login-tip {
+    margin: 4px 0 10px 86px;
+    font-size: 12px;
+    color: #a5aab3;
+}
+
+@media screen and (max-width: 768px) {
+    .role-card {
+        max-width: 100%;
+    }
+
+    .settings-form .layui-form-label,
+    .profile-form .layui-form-label {
+        width: auto;
+    }
+
+    .settings-form .layui-input-block,
+    .profile-form .layui-input-block {
+        margin-left: 0;
+    }
+
+    .trend-chart {
+        height: 140px;
+    }
+
+    .switch-label {
+        margin-right: 8px;
+    }
+}
