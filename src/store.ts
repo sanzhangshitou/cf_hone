@@ -48,11 +48,11 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
 /** 统一的日期格式化（YYYY-MM-DD HH:mm:ss） */
 export function formatDateTime(date: Date): string {
-    return [
-        date.getFullYear(),
-        pad(date.getMonth() + 1),
-        pad(date.getDate())
-    ].join('-') + ' ' + [pad(date.getHours()), pad(date.getMinutes()), pad(date.getSeconds())].join(':')
+    return (
+        [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-') +
+        ' ' +
+        [pad(date.getHours()), pad(date.getMinutes()), pad(date.getSeconds())].join(':')
+    )
 }
 
 function createSeedUser(): User {
@@ -167,7 +167,9 @@ export function getStats() {
     const enabled = users.filter((user) => user.status === 1).length
     const today = formatDateTime(new Date()).slice(0, 10)
     const todayNew = users.filter((user) => user.createTime.startsWith(today)).length
-    const avgScore = total ? Math.round(users.reduce((sum, user) => sum + user.score, 0) / total) : 0
+    const avgScore = total
+        ? Math.round(users.reduce((sum, user) => sum + user.score, 0) / total)
+        : 0
     const departments = DEPARTMENTS.map((name) => ({
         name,
         count: users.filter((user) => user.department === name).length

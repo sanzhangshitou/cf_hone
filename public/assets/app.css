@@ -6,7 +6,7 @@ body {
     width: 200px;
     color: #fff;
     font-weight: 500;
-    letter-spacing: .5px;
+    letter-spacing: 0.5px;
     background: #20222a;
 }
 
@@ -35,7 +35,7 @@ body {
     padding: 18px;
     background: #fff;
     border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .stat-skeleton {
@@ -94,7 +94,7 @@ body {
 /* 卡片 */
 .layui-card {
     border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .layui-card-header {
@@ -233,7 +233,7 @@ body {
     height: 100%;
     border-radius: 4px;
     background: linear-gradient(90deg, #1e9fff, #16b777);
-    transition: width .45s ease;
+    transition: width 0.45s ease;
 }
 
 .dept-count {

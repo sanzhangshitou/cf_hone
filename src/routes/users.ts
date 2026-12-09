@@ -69,9 +69,7 @@ users.get('/options', (c) =>
 users.post('/batch-delete', async (c) => {
     const body = await readJson(c)
     const rawIds = body && Array.isArray(body.ids) ? body.ids : []
-    const ids = rawIds
-        .map((id) => Number(id))
-        .filter((id) => Number.isInteger(id) && id > 0)
+    const ids = rawIds.map((id) => Number(id)).filter((id) => Number.isInteger(id) && id > 0)
 
     if (!ids.length) return fail(c, '请选择要删除的用户')
 

@@ -15,6 +15,22 @@ npm run dev
 npm run deploy
 ```
 
+## 开发脚本
+
+| 命令                   | 说明                                       |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | 启动本地开发服务器（Wrangler）             |
+| `npm run deploy`       | 构建并部署到 Cloudflare Workers            |
+| `npm run typecheck`    | TypeScript 类型检查                        |
+| `npm run lint`         | ESLint 检查                                |
+| `npm run lint:fix`     | ESLint 自动修复                            |
+| `npm run format`       | Prettier 格式化                            |
+| `npm run format:check` | Prettier 格式校验                          |
+| `npm run check`        | 类型检查 + ESLint + 格式校验（提交前执行） |
+| `npm run cf-typegen`   | 生成 Cloudflare 绑定类型                   |
+
+代码规范由 ESLint（flat config）与 Prettier 统一，Node 版本见 `.nvmrc`；VS Code 会提示安装 `.vscode/extensions.json` 中的推荐插件。
+
 ## 功能
 
 - 统计卡片：用户总数、启用 / 禁用数、平均评分（实时读取接口）
@@ -28,20 +44,20 @@ npm run deploy
 
 统一返回结构：`{ code: 200, msg: 'success', data: ... }`。
 
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| GET | `/api` | 接口索引 |
-| GET | `/api/health` | 健康检查 |
-| GET | `/api/faker` | 随机生成一条用户数据 |
-| GET | `/api/users` | 用户列表，支持 `page`、`limit`、`keyword`、`department`、`status`、`field`、`order` |
-| GET | `/api/users/stats` | 统计数据与部门分布 |
-| GET | `/api/users/options` | 部门 / 角色 / 状态选项 |
-| GET | `/api/users/:id` | 用户详情 |
-| POST | `/api/users` | 新增用户 |
-| PUT | `/api/users/:id` | 更新用户 |
-| PATCH | `/api/users/:id/status` | 启用 / 禁用，body：`{ "status": 0 \| 1 }` |
-| DELETE | `/api/users/:id` | 删除用户 |
-| POST | `/api/users/batch-delete` | 批量删除，body：`{ "ids": [1, 2] }` |
+| 方法   | 路径                      | 说明                                                                                |
+| ------ | ------------------------- | ----------------------------------------------------------------------------------- |
+| GET    | `/api`                    | 接口索引                                                                            |
+| GET    | `/api/health`             | 健康检查                                                                            |
+| GET    | `/api/faker`              | 随机生成一条用户数据                                                                |
+| GET    | `/api/users`              | 用户列表，支持 `page`、`limit`、`keyword`、`department`、`status`、`field`、`order` |
+| GET    | `/api/users/stats`        | 统计数据与部门分布                                                                  |
+| GET    | `/api/users/options`      | 部门 / 角色 / 状态选项                                                              |
+| GET    | `/api/users/:id`          | 用户详情                                                                            |
+| POST   | `/api/users`              | 新增用户                                                                            |
+| PUT    | `/api/users/:id`          | 更新用户                                                                            |
+| PATCH  | `/api/users/:id/status`   | 启用 / 禁用，body：`{ "status": 0 \| 1 }`                                           |
+| DELETE | `/api/users/:id`          | 删除用户                                                                            |
+| POST   | `/api/users/batch-delete` | 批量删除，body：`{ "ids": [1, 2] }`                                                 |
 
 用户字段：`name`、`email`、`phone`、`department`、`role`、`status`、`score`。
 

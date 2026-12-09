@@ -19,7 +19,11 @@ app.get('/api', (c) =>
             endpoints: [
                 { method: 'GET', path: '/api/health', desc: '健康检查' },
                 { method: 'GET', path: '/api/faker', desc: '随机生成一条用户数据' },
-                { method: 'GET', path: '/api/users', desc: '用户列表（分页 / 搜索 / 筛选 / 排序）' },
+                {
+                    method: 'GET',
+                    path: '/api/users',
+                    desc: '用户列表（分页 / 搜索 / 筛选 / 排序）'
+                },
                 { method: 'GET', path: '/api/users/stats', desc: '用户统计数据' },
                 { method: 'GET', path: '/api/users/options', desc: '部门 / 角色 / 状态选项' },
                 { method: 'GET', path: '/api/users/:id', desc: '用户详情' },

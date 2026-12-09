@@ -6,16 +6,17 @@ end_of_line = lf
 insert_final_newline = true
 indent_style = space
 indent_size = 4
+max_line_length = 100
 trim_trailing_whitespace = true
 
 [*.{yml,yaml}]
 indent_size = 2
 
+[*.{js,jsx,ts,tsx}]
+quote_type = single
+
 [*.md]
 trim_trailing_whitespace = false
-
-[*.{js,ts,jsx,tsx}]
-quote_type = single
 
 [Makefile]
 indent_style = tab

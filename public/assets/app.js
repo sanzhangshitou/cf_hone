@@ -9,9 +9,15 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
         stats: '/api/users/stats',
         options: '/api/users/options',
         create: '/api/users',
-        update: function (id) { return '/api/users/' + id },
-        remove: function (id) { return '/api/users/' + id },
-        status: function (id) { return '/api/users/' + id + '/status' },
+        update: function (id) {
+            return '/api/users/' + id
+        },
+        remove: function (id) {
+            return '/api/users/' + id
+        },
+        status: function (id) {
+            return '/api/users/' + id + '/status'
+        },
         batchDelete: '/api/users/batch-delete'
     }
 
@@ -30,9 +36,15 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
 
     async function request(url, options) {
         try {
-            var res = await fetch(url, Object.assign({
-                headers: { 'Content-Type': 'application/json' }
-            }, options || {}))
+            var res = await fetch(
+                url,
+                Object.assign(
+                    {
+                        headers: { 'Content-Type': 'application/json' }
+                    },
+                    options || {}
+                )
+            )
             var text = await res.text()
             try {
                 return JSON.parse(text)
@@ -51,42 +63,105 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
         var data = res.data
 
         var cards = [
-            { label: '用户总数', value: data.total, icon: 'layui-icon-user', color: 'blue', hint: '今日新增 ' + data.todayNew + ' 人' },
-            { label: '启用账号', value: data.enabled, icon: 'layui-icon-ok-circle', color: 'green', hint: '正常使用中' },
-            { label: '禁用账号', value: data.disabled, icon: 'layui-icon-close-fill', color: 'red', hint: '已限制登录' },
-            { label: '平均评分', value: data.avgScore, icon: 'layui-icon-rate-solid', color: 'orange', hint: '共 ' + data.departments.length + ' 个部门' }
+            {
+                label: '用户总数',
+                value: data.total,
+                icon: 'layui-icon-user',
+                color: 'blue',
+                hint: '今日新增 ' + data.todayNew + ' 人'
+            },
+            {
+                label: '启用账号',
+                value: data.enabled,
+                icon: 'layui-icon-ok-circle',
+                color: 'green',
+                hint: '正常使用中'
+            },
+            {
+                label: '禁用账号',
+                value: data.disabled,
+                icon: 'layui-icon-close-fill',
+                color: 'red',
+                hint: '已限制登录'
+            },
+            {
+                label: '平均评分',
+                value: data.avgScore,
+                icon: 'layui-icon-rate-solid',
+                color: 'orange',
+                hint: '共 ' + data.departments.length + ' 个部门'
+            }
         ]
 
-        $('#statCards').html(cards.map(function (card) {
-            return '<div class="layui-col-xs6 layui-col-sm3">' +
-                '<div class="stat-card stat-' + card.color + '">' +
-                '<div class="stat-icon"><i class="layui-icon ' + card.icon + '"></i></div>' +
-                '<div>' +
-                '<div class="stat-value">' + card.value + '</div>' +
-                '<div class="stat-label">' + card.label + '</div>' +
-                '<div class="stat-hint">' + card.hint + '</div>' +
-                '</div></div></div>'
-        }).join(''))
+        $('#statCards').html(
+            cards
+                .map(function (card) {
+                    return (
+                        '<div class="layui-col-xs6 layui-col-sm3">' +
+                        '<div class="stat-card stat-' +
+                        card.color +
+                        '">' +
+                        '<div class="stat-icon"><i class="layui-icon ' +
+                        card.icon +
+                        '"></i></div>' +
+                        '<div>' +
+                        '<div class="stat-value">' +
+                        card.value +
+                        '</div>' +
+                        '<div class="stat-label">' +
+                        card.label +
+                        '</div>' +
+                        '<div class="stat-hint">' +
+                        card.hint +
+                        '</div>' +
+                        '</div></div></div>'
+                    )
+                })
+                .join('')
+        )
 
-        var max = Math.max.apply(null, data.departments.map(function (item) { return item.count }).concat([1]))
-        $('#deptChart').html(data.departments.map(function (item) {
-            var width = (item.count / max * 100).toFixed(1)
-            return '<div class="dept-item">' +
-                '<span class="dept-name">' + escapeHtml(item.name) + '</span>' +
-                '<div class="dept-bar"><i style="width:' + width + '%"></i></div>' +
-                '<span class="dept-count">' + item.count + '</span>' +
-                '</div>'
-        }).join(''))
+        var max = Math.max.apply(
+            null,
+            data.departments
+                .map(function (item) {
+                    return item.count
+                })
+                .concat([1])
+        )
+        $('#deptChart').html(
+            data.departments
+                .map(function (item) {
+                    var width = ((item.count / max) * 100).toFixed(1)
+                    return (
+                        '<div class="dept-item">' +
+                        '<span class="dept-name">' +
+                        escapeHtml(item.name) +
+                        '</span>' +
+                        '<div class="dept-bar"><i style="width:' +
+                        width +
+                        '%"></i></div>' +
+                        '<span class="dept-count">' +
+                        item.count +
+                        '</span>' +
+                        '</div>'
+                    )
+                })
+                .join('')
+        )
     }
 
     /* ---------------- 下拉选项 ---------------- */
     function renderSearchSelects() {
-        var deptOptions = state.options.departments.map(function (item) {
-            return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>'
-        }).join('')
-        var statusOptions = state.options.statuses.map(function (item) {
-            return '<option value="' + item.value + '">' + escapeHtml(item.label) + '</option>'
-        }).join('')
+        var deptOptions = state.options.departments
+            .map(function (item) {
+                return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>'
+            })
+            .join('')
+        var statusOptions = state.options.statuses
+            .map(function (item) {
+                return '<option value="' + item.value + '">' + escapeHtml(item.label) + '</option>'
+            })
+            .join('')
 
         $('#searchDepartment').html('<option value="">全部部门</option>' + deptOptions)
         $('#searchStatus').html('<option value="">全部状态</option>' + statusOptions)
@@ -105,12 +180,20 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
         var colors = ['blue', 'green', 'orange', 'purple', 'cyan']
         var color = colors[Number(d.id) % colors.length]
         var initial = escapeHtml(String(d.name || '?').slice(0, 1))
-        return '<span class="user-cell"><span class="avatar bg-' + color + '">' + initial + '</span>' +
-            '<span class="user-name">' + escapeHtml(d.name) + '</span></span>'
+        return (
+            '<span class="user-cell"><span class="avatar bg-' +
+            color +
+            '">' +
+            initial +
+            '</span>' +
+            '<span class="user-name">' +
+            escapeHtml(d.name) +
+            '</span></span>'
+        )
     }
 
     function scoreCell(d) {
-        var cls = d.score >= 85 ? 'score-high' : (d.score >= 65 ? 'score-mid' : 'score-low')
+        var cls = d.score >= 85 ? 'score-high' : d.score >= 65 ? 'score-mid' : 'score-low'
         return '<span class="score-text ' + cls + '">' + d.score + '</span>'
     }
 
@@ -138,33 +221,49 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
             text: { none: '暂无数据，点击「新增用户」创建一条' },
             parseData: function (res) {
                 return {
-                    code: res.code === 200 ? 0 : (res.code || 500),
+                    code: res.code === 200 ? 0 : res.code || 500,
                     msg: res.msg || '',
                     count: res.data ? res.data.total : 0,
                     data: res.data ? res.data.list : []
                 }
             },
-            cols: [[
-                { type: 'checkbox', fixed: 'left', width: 50 },
-                { field: 'id', title: 'ID', width: 70, sort: true, fixed: 'left' },
-                { field: 'name', title: '用户', width: 150, templet: userCell },
-                { field: 'email', title: '邮箱', minWidth: 200 },
-                { field: 'phone', title: '手机号', width: 130 },
-                {
-                    field: 'department', title: '部门', width: 100, templet: function (d) {
-                        return '<span class="layui-badge layui-bg-blue">' + escapeHtml(d.department) + '</span>'
-                    }
-                },
-                {
-                    field: 'role', title: '角色', width: 110, templet: function (d) {
-                        return '<span class="layui-badge layui-bg-cyan">' + escapeHtml(d.role) + '</span>'
-                    }
-                },
-                { field: 'score', title: '评分', width: 95, sort: true, templet: scoreCell },
-                { field: 'status', title: '状态', width: 90, templet: statusCell },
-                { field: 'createTime', title: '创建时间', width: 175, sort: true },
-                { title: '操作', width: 185, toolbar: '#rowToolbar', fixed: 'right' }
-            ]]
+            cols: [
+                [
+                    { type: 'checkbox', fixed: 'left', width: 50 },
+                    { field: 'id', title: 'ID', width: 70, sort: true, fixed: 'left' },
+                    { field: 'name', title: '用户', width: 150, templet: userCell },
+                    { field: 'email', title: '邮箱', minWidth: 200 },
+                    { field: 'phone', title: '手机号', width: 130 },
+                    {
+                        field: 'department',
+                        title: '部门',
+                        width: 100,
+                        templet: function (d) {
+                            return (
+                                '<span class="layui-badge layui-bg-blue">' +
+                                escapeHtml(d.department) +
+                                '</span>'
+                            )
+                        }
+                    },
+                    {
+                        field: 'role',
+                        title: '角色',
+                        width: 110,
+                        templet: function (d) {
+                            return (
+                                '<span class="layui-badge layui-bg-cyan">' +
+                                escapeHtml(d.role) +
+                                '</span>'
+                            )
+                        }
+                    },
+                    { field: 'score', title: '评分', width: 95, sort: true, templet: scoreCell },
+                    { field: 'status', title: '状态', width: 90, templet: statusCell },
+                    { field: 'createTime', title: '创建时间', width: 175, sort: true },
+                    { title: '操作', width: 185, toolbar: '#rowToolbar', fixed: 'right' }
+                ]
+            ]
         })
     }
 
@@ -183,12 +282,28 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
             success: function (layero, index) {
                 state.layerIndex = index
 
-                var deptOptions = state.options.departments.map(function (item) {
-                    return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>'
-                }).join('')
-                var roleOptions = state.options.roles.map(function (item) {
-                    return '<option value="' + escapeHtml(item) + '">' + escapeHtml(item) + '</option>'
-                }).join('')
+                var deptOptions = state.options.departments
+                    .map(function (item) {
+                        return (
+                            '<option value="' +
+                            escapeHtml(item) +
+                            '">' +
+                            escapeHtml(item) +
+                            '</option>'
+                        )
+                    })
+                    .join('')
+                var roleOptions = state.options.roles
+                    .map(function (item) {
+                        return (
+                            '<option value="' +
+                            escapeHtml(item) +
+                            '">' +
+                            escapeHtml(item) +
+                            '</option>'
+                        )
+                    })
+                    .join('')
 
                 layero.find('select[name="department"]').html(deptOptions)
                 layero.find('select[name="role"]').html(roleOptions)
@@ -251,20 +366,24 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
 
     /* ---------------- 删除 / 状态切换 ---------------- */
     function removeUser(row) {
-        layer.confirm('确定删除用户「' + escapeHtml(row.name) + '」吗？删除后不可恢复。', {
-            icon: 3,
-            title: '删除确认'
-        }, async function (index) {
-            var res = await request(API.remove(row.id), { method: 'DELETE' })
-            layer.close(index)
-            if (res.code === 200) {
-                layer.msg('删除成功', { icon: 1 })
-                tableIns.reload()
-                loadStats()
-            } else {
-                layer.msg(res.msg || '删除失败', { icon: 2 })
+        layer.confirm(
+            '确定删除用户「' + escapeHtml(row.name) + '」吗？删除后不可恢复。',
+            {
+                icon: 3,
+                title: '删除确认'
+            },
+            async function (index) {
+                var res = await request(API.remove(row.id), { method: 'DELETE' })
+                layer.close(index)
+                if (res.code === 200) {
+                    layer.msg('删除成功', { icon: 1 })
+                    tableIns.reload()
+                    loadStats()
+                } else {
+                    layer.msg(res.msg || '删除失败', { icon: 2 })
+                }
             }
-        })
+        )
     }
 
     function batchRemove() {
@@ -273,46 +392,58 @@ layui.use(['table', 'form', 'layer', 'element'], function () {
             return layer.msg('请先勾选要删除的用户', { icon: 0 })
         }
 
-        layer.confirm('确定删除选中的 ' + checked.length + ' 位用户吗？删除后不可恢复。', {
-            icon: 3,
-            title: '批量删除'
-        }, async function (index) {
-            var res = await request(API.batchDelete, {
-                method: 'POST',
-                body: JSON.stringify({ ids: checked.map(function (item) { return item.id }) })
-            })
-            layer.close(index)
-            if (res.code === 200) {
-                layer.msg(res.msg || '删除成功', { icon: 1 })
-                tableIns.reload()
-                loadStats()
-            } else {
-                layer.msg(res.msg || '删除失败', { icon: 2 })
+        layer.confirm(
+            '确定删除选中的 ' + checked.length + ' 位用户吗？删除后不可恢复。',
+            {
+                icon: 3,
+                title: '批量删除'
+            },
+            async function (index) {
+                var res = await request(API.batchDelete, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        ids: checked.map(function (item) {
+                            return item.id
+                        })
+                    })
+                })
+                layer.close(index)
+                if (res.code === 200) {
+                    layer.msg(res.msg || '删除成功', { icon: 1 })
+                    tableIns.reload()
+                    loadStats()
+                } else {
+                    layer.msg(res.msg || '删除失败', { icon: 2 })
+                }
             }
-        })
+        )
     }
 
     function toggleStatus(row) {
         var next = row.status === 1 ? 0 : 1
         var action = next === 1 ? '启用' : '禁用'
 
-        layer.confirm('确定' + action + '用户「' + escapeHtml(row.name) + '」吗？', {
-            icon: 3,
-            title: '状态变更'
-        }, async function (index) {
-            var res = await request(API.status(row.id), {
-                method: 'PATCH',
-                body: JSON.stringify({ status: next })
-            })
-            layer.close(index)
-            if (res.code === 200) {
-                layer.msg(res.msg || '操作成功', { icon: 1 })
-                tableIns.reload()
-                loadStats()
-            } else {
-                layer.msg(res.msg || '操作失败', { icon: 2 })
+        layer.confirm(
+            '确定' + action + '用户「' + escapeHtml(row.name) + '」吗？',
+            {
+                icon: 3,
+                title: '状态变更'
+            },
+            async function (index) {
+                var res = await request(API.status(row.id), {
+                    method: 'PATCH',
+                    body: JSON.stringify({ status: next })
+                })
+                layer.close(index)
+                if (res.code === 200) {
+                    layer.msg(res.msg || '操作成功', { icon: 1 })
+                    tableIns.reload()
+                    loadStats()
+                } else {
+                    layer.msg(res.msg || '操作失败', { icon: 2 })
+                }
             }
-        })
+        )
     }
 
     /* ---------------- 事件绑定 ---------------- */
