@@ -1,9 +1,53 @@
-import { Hono, Context } from 'hono'
-import { faker } from '@faker-js/faker';
+import { Hono, type Context } from 'hono'
+import { cors } from 'hono/cors'
+import { fakerZH_CN as faker } from '@faker-js/faker'
+import users from './routes/users'
+
 const app = new Hono()
 
-app.all('/api', (c: Context) => {
-    return c.json({
+// 允许跨域访问接口，方便其它客户端联调
+app.use('/api/*', cors())
+
+// 接口索引
+app.get('/api', (c) =>
+    c.json({
+        code: 200,
+        msg: 'success',
+        data: {
+            name: 'Hono + Layui 前后端联动示例',
+            version: '1.0.0',
+            endpoints: [
+                { method: 'GET', path: '/api/health', desc: '健康检查' },
+                { method: 'GET', path: '/api/faker', desc: '随机生成一条用户数据' },
+                { method: 'GET', path: '/api/users', desc: '用户列表（分页 / 搜索 / 筛选 / 排序）' },
+                { method: 'GET', path: '/api/users/stats', desc: '用户统计数据' },
+                { method: 'GET', path: '/api/users/options', desc: '部门 / 角色 / 状态选项' },
+                { method: 'GET', path: '/api/users/:id', desc: '用户详情' },
+                { method: 'POST', path: '/api/users', desc: '新增用户' },
+                { method: 'PUT', path: '/api/users/:id', desc: '更新用户' },
+                { method: 'PATCH', path: '/api/users/:id/status', desc: '启用 / 禁用用户' },
+                { method: 'DELETE', path: '/api/users/:id', desc: '删除用户' },
+                { method: 'POST', path: '/api/users/batch-delete', desc: '批量删除用户' }
+            ]
+        }
+    })
+)
+
+// 健康检查
+app.get('/api/health', (c) =>
+    c.json({
+        code: 200,
+        msg: 'success',
+        data: {
+            status: 'ok',
+            time: new Date().toISOString()
+        }
+    })
+)
+
+// 随机用户（保留原示例接口）
+app.get('/api/faker', (c) =>
+    c.json({
         code: 200,
         msg: 'success',
         data: {
@@ -11,31 +55,17 @@ app.all('/api', (c: Context) => {
             city: faker.location.city(),
             street: faker.location.street(),
             email: faker.internet.email(),
-            phone: faker.phone.number(),
+            phone: faker.phone.number()
         }
     })
-})
+)
 
-app.get('/api/faker', (c: Context) => {
-    return c.json({
-        code: 200,
-        msg: 'success',
-        data: {
-            name: faker.person.fullName(),
-            city: faker.location.city(),
-            street: faker.location.street(),
-            email: faker.internet.email(),
-            phone: faker.phone.number(),
-        }
-    })
-})
+app.route('/api/users', users)
 
-app.notFound((c: Context) => {
-    return c.json({
-        code: 404,
-        msg: 'not found',
-        data: {}
-    })
+app.notFound((c: Context) => c.json({ code: 404, msg: '接口不存在', data: null }, 404))
+
+app.onError((err, c) => {
+    return c.json({ code: 500, msg: '服务器内部错误: ' + err.message, data: null }, 500)
 })
 
 export default app

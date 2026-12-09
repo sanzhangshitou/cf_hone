@@ -1,0 +1,343 @@
+body {
+    background: #f2f3f5;
+}
+
+.layui-layout-admin .layui-logo {
+    width: 200px;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: .5px;
+    background: #20222a;
+}
+
+.layui-layout-admin .layui-header {
+    background-color: #23262e;
+}
+
+.layui-layout-admin .layui-body {
+    background: #f2f3f5;
+    overflow-y: auto;
+}
+
+.page-wrap {
+    padding: 15px;
+}
+
+/* 统计卡片 */
+.stat-row {
+    margin-bottom: 0;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    min-height: 86px;
+    padding: 18px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+
+.stat-skeleton {
+    color: #a5aab3;
+    font-size: 13px;
+}
+
+.stat-icon {
+    flex: none;
+    width: 50px;
+    height: 50px;
+    margin-right: 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: #fff;
+}
+
+.stat-blue .stat-icon {
+    background: linear-gradient(135deg, #1e9fff, #5fb8ff);
+}
+
+.stat-green .stat-icon {
+    background: linear-gradient(135deg, #16b777, #46d39a);
+}
+
+.stat-red .stat-icon {
+    background: linear-gradient(135deg, #ff5722, #ff8a65);
+}
+
+.stat-orange .stat-icon {
+    background: linear-gradient(135deg, #ffb800, #ffd25f);
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1f2329;
+}
+
+.stat-label {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #5f6672;
+}
+
+.stat-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #a5aab3;
+}
+
+/* 卡片 */
+.layui-card {
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .06);
+}
+
+.layui-card-header {
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.card-sub {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: normal;
+    color: #a5aab3;
+}
+
+/* 搜索区 */
+.search-form {
+    margin-bottom: 6px;
+}
+
+.search-form .layui-form-item {
+    margin-bottom: 12px;
+}
+
+/* 表格 */
+.layui-table-cell {
+    height: auto;
+    line-height: 28px;
+}
+
+.user-cell {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+}
+
+.avatar {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+}
+
+.avatar-sm {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    background: #1e9fff;
+}
+
+.avatar.bg-blue {
+    background: #1e9fff;
+}
+
+.avatar.bg-green {
+    background: #16b777;
+}
+
+.avatar.bg-orange {
+    background: #ffb800;
+}
+
+.avatar.bg-purple {
+    background: #a233c6;
+}
+
+.avatar.bg-cyan {
+    background: #13c2c2;
+}
+
+.user-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.score-text {
+    display: inline-block;
+    min-width: 46px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.score-high {
+    color: #16b777;
+    background: #e8f8f1;
+}
+
+.score-mid {
+    color: #ff8c00;
+    background: #fff5e6;
+}
+
+.score-low {
+    color: #ff5722;
+    background: #ffefe9;
+}
+
+/* 部门分布 */
+.dept-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.dept-item:last-child {
+    margin-bottom: 0;
+}
+
+.dept-name {
+    flex: none;
+    width: 60px;
+    font-size: 13px;
+    color: #5f6672;
+}
+
+.dept-bar {
+    flex: 1;
+    height: 8px;
+    margin: 0 12px;
+    border-radius: 4px;
+    background: #f0f2f5;
+    overflow: hidden;
+}
+
+.dept-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #1e9fff, #16b777);
+    transition: width .45s ease;
+}
+
+.dept-count {
+    flex: none;
+    width: 36px;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2329;
+}
+
+.empty-tip {
+    padding: 20px 0;
+    text-align: center;
+    color: #a5aab3;
+    font-size: 13px;
+}
+
+/* 接口列表 */
+.api-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.api-list li {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+.api-list .method {
+    flex: none;
+    width: 52px;
+    margin-right: 10px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 20px;
+    color: #fff;
+}
+
+.api-list .method.get {
+    background: #16b777;
+}
+
+.api-list .method.post {
+    background: #1e9fff;
+}
+
+.api-list .method.put {
+    background: #ffb800;
+}
+
+.api-list .method.patch {
+    background: #a233c6;
+}
+
+.api-list .method.delete {
+    background: #ff5722;
+}
+
+.api-list code {
+    flex: none;
+    color: #1f2329;
+    font-family: Menlo, Consolas, monospace;
+}
+
+.api-list em {
+    margin-left: auto;
+    padding-left: 10px;
+    font-style: normal;
+    color: #a5aab3;
+    white-space: nowrap;
+}
+
+/* 弹窗表单 */
+.user-form {
+    padding: 20px 24px 4px 0;
+}
+
+.user-form .layui-form-label {
+    width: 64px;
+}
+
+.user-form .layui-input-block {
+    margin-left: 94px;
+}
+
+.user-form .layui-inline .layui-input-inline {
+    width: 160px;
+}
+
+@media screen and (max-width: 768px) {
+    .card-sub {
+        display: none;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+
+    .api-list em {
+        display: none;
+    }
+}

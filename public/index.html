@@ -1,193 +1,247 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8">
-    <title>layout 管理界面大布局示例 - Layui</title>
+    <title>Hono + Layui 用户管理</title>
     <meta name="renderer" content="webkit">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="//unpkg.com/layui@2.13.3/dist/css/layui.css" rel="stylesheet">
+    <link href="/assets/app.css" rel="stylesheet">
 </head>
 
-<body>
+<body class="layui-layout-body">
     <div class="layui-layout layui-layout-admin" id="app">
+        <!-- 顶部导航 -->
         <div class="layui-header">
-            <div class="layui-logo layui-hide-xs layui-bg-black">layout demo</div>
-            <!-- 头部区域（可配合layui 已有的水平导航） -->
+            <div class="layui-logo layui-hide-xs">Hono · Layui Admin</div>
             <ul class="layui-nav layui-layout-left">
-                <!-- 移动端显示 -->
-                <li class="layui-nav-item layui-show-xs-inline-block layui-hide-sm" lay-header-event="menuLeft">
-                    <i class="layui-icon layui-icon-spread-left"></i>
-                </li>
-                <li class="layui-nav-item layui-hide-xs"><a href="javascript:;">nav 1</a></li>
-                <li class="layui-nav-item layui-hide-xs"><a href="javascript:;">nav 2</a></li>
-                <li class="layui-nav-item layui-hide-xs"><a href="javascript:;">nav 3</a></li>
-                <li class="layui-nav-item">
-                    <a href="javascript:;">nav groups</a>
-                    <dl class="layui-nav-child">
-                        <dd><a href="javascript:;">menu 11</a></dd>
-                        <dd><a href="javascript:;">menu 22</a></dd>
-                        <dd><a href="javascript:;">menu 33</a></dd>
-                    </dl>
-                </li>
+                <li class="layui-nav-item layui-hide-xs"><a href="javascript:;">工作台</a></li>
+                <li class="layui-nav-item layui-hide-xs layui-this"><a href="javascript:;">用户管理</a></li>
+                <li class="layui-nav-item layui-hide-xs"><a href="javascript:;">系统设置</a></li>
             </ul>
             <ul class="layui-nav layui-layout-right">
-                <li class="layui-nav-item layui-hide layui-show-sm-inline-block">
+                <li class="layui-nav-item">
                     <a href="javascript:;">
-                        <img src="//unpkg.com/outeres@0.0.10/img/layui/icon-v2.png" class="layui-nav-img">
-                        tester
+                        <span class="avatar avatar-sm">H</span> Hono Admin
                     </a>
                     <dl class="layui-nav-child">
-                        <dd><a href="javascript:;">Your Profile</a></dd>
-                        <dd><a href="javascript:;">Settings</a></dd>
-                        <dd><a href="javascript:;">Sign out</a></dd>
+                        <dd><a href="javascript:;">个人资料</a></dd>
+                        <dd><a href="javascript:;" id="logoutBtn">退出登录</a></dd>
                     </dl>
-                </li>
-                <li class="layui-nav-item" lay-header-event="menuRight" lay-unselect>
-                    <a href="javascript:;">
-                        <i class="layui-icon layui-icon-more-vertical"></i>
-                    </a>
                 </li>
             </ul>
         </div>
+
+        <!-- 左侧菜单 -->
         <div class="layui-side layui-bg-black">
             <div class="layui-side-scroll">
-                <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
-                <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                <ul class="layui-nav layui-nav-tree" lay-filter="sideMenu">
                     <li class="layui-nav-item layui-nav-itemed">
-                        <a class="" href="javascript:;">menu group 1</a>
+                        <a href="javascript:;">数据管理</a>
                         <dl class="layui-nav-child">
-                            <dd><a href="javascript:;">menu 1</a></dd>
-                            <dd><a href="javascript:;">menu 2</a></dd>
-                            <dd><a href="javascript:;">menu 3</a></dd>
-                            <dd><a href="javascript:;">the links</a></dd>
+                            <dd><a href="javascript:;" class="layui-this">用户列表</a></dd>
+                            <dd><a href="javascript:;">角色权限</a></dd>
+                            <dd><a href="javascript:;">操作日志</a></dd>
                         </dl>
                     </li>
                     <li class="layui-nav-item">
-                        <a href="javascript:;">menu group 2</a>
+                        <a href="javascript:;">接口中心</a>
                         <dl class="layui-nav-child">
-                            <dd><a href="javascript:;">list 1</a></dd>
-                            <dd><a href="javascript:;">list 2</a></dd>
-                            <dd><a href="javascript:;">超链接</a></dd>
+                            <dd><a href="/api" target="_blank">接口索引</a></dd>
+                            <dd><a href="/api/users" target="_blank">用户接口</a></dd>
+                            <dd><a href="/api/users/stats" target="_blank">统计数据</a></dd>
                         </dl>
                     </li>
-                    <li class="layui-nav-item"><a href="javascript:;">click menu item</a></li>
-                    <li class="layui-nav-item"><a href="javascript:;">the links</a></li>
                 </ul>
             </div>
         </div>
+
+        <!-- 内容区域 -->
         <div class="layui-body">
-            <!-- 内容主体区域 -->
-            <div style="padding: 15px;">
-                <blockquote class="layui-elem-quote layui-text">
-                    Layui 框体布局内容主体区域
-                </blockquote>
-                <div class="layui-card layui-panel">
+            <div class="layui-fluid page-wrap">
+                <!-- 统计卡片 -->
+                <div class="layui-row layui-col-space15 stat-row" id="statCards">
+                    <div class="layui-col-xs6 layui-col-sm3">
+                        <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
+                    </div>
+                    <div class="layui-col-xs6 layui-col-sm3">
+                        <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
+                    </div>
+                    <div class="layui-col-xs6 layui-col-sm3">
+                        <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
+                    </div>
+                    <div class="layui-col-xs6 layui-col-sm3">
+                        <div class="stat-card"><div class="stat-skeleton">加载中...</div></div>
+                    </div>
+                </div>
+
+                <!-- 用户表格 -->
+                <div class="layui-card">
                     <div class="layui-card-header">
-                        下面是充数内容，为的是出现滚动条
+                        用户列表
+                        <span class="card-sub">数据全部来自 Hono 接口，支持分页、搜索、筛选与排序</span>
                     </div>
                     <div class="layui-card-body">
-                        <div class="layui-btn-container">
-                            <button type="button" class="layui-btn">默认按钮</button>
-                            <button type="button" class="layui-btn layui-bg-blue">蓝色按钮</button>
-                            <button type="button" class="layui-btn layui-bg-orange">橙色按钮</button>
-                            <button type="button" class="layui-btn layui-bg-red">红色按钮</button>
-                            <button type="button" class="layui-btn layui-bg-purple">紫色按钮</button>
-                            <button type="button" class="layui-btn layui-btn-disabled">禁用按钮</button>
-                        </div>
+                        <form class="layui-form search-form" lay-filter="searchForm">
+                            <div class="layui-form-item">
+                                <div class="layui-inline">
+                                    <label class="layui-form-label">关键词</label>
+                                    <div class="layui-input-inline">
+                                        <input type="text" name="keyword" placeholder="姓名 / 邮箱 / 手机号"
+                                            autocomplete="off" class="layui-input">
+                                    </div>
+                                </div>
+                                <div class="layui-inline">
+                                    <label class="layui-form-label">部门</label>
+                                    <div class="layui-input-inline">
+                                        <select name="department" id="searchDepartment">
+                                            <option value="">全部部门</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="layui-inline">
+                                    <label class="layui-form-label">状态</label>
+                                    <div class="layui-input-inline">
+                                        <select name="status" id="searchStatus">
+                                            <option value="">全部状态</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="layui-inline search-btns">
+                                    <button class="layui-btn" lay-submit lay-filter="searchSubmit">
+                                        <i class="layui-icon layui-icon-search"></i> 查询
+                                    </button>
+                                    <button type="button" class="layui-btn layui-btn-primary" id="resetSearch">
+                                        重置
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
 
-                        <div class="layui-btn-container">
-                            <button class="layui-btn layui-btn-primary layui-border-green">主色按钮</button>
-                            <button class="layui-btn layui-btn-primary layui-border-blue">蓝色按钮</button>
-                            <button class="layui-btn layui-btn-primary layui-border-orange">橙色按钮</button>
-                            <button class="layui-btn layui-btn-primary layui-border-red">红色按钮</button>
-                            <button class="layui-btn layui-btn-primary layui-border-purple">紫色按钮</button>
-                            <button class="layui-btn layui-btn-primary layui-border">普通按钮</button>
-                        </div>
-                        <div>
-                            <button class="layui-btn layui-btn-primary layui-border" @click="count++">点击</button>
-                        </div>
-                        <div>当前点击次数：{{ count }}</div>
+                        <table id="userTable" lay-filter="userTable"></table>
+                    </div>
+                </div>
 
-                        <div><button class="layui-btn layui-btn-primary layui-border" @click="btn_req()">请求</button>
+                <div class="layui-row layui-col-space15">
+                    <div class="layui-col-md7">
+                        <div class="layui-card">
+                            <div class="layui-card-header">部门人数分布</div>
+                            <div class="layui-card-body" id="deptChart">
+                                <div class="empty-tip">加载中...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-col-md5">
+                        <div class="layui-card">
+                            <div class="layui-card-header">接口说明</div>
+                            <div class="layui-card-body">
+                                <ul class="api-list">
+                                    <li><span class="method get">GET</span><code>/api/users</code><em>列表 · 分页/搜索/排序</em></li>
+                                    <li><span class="method get">GET</span><code>/api/users/stats</code><em>统计数据</em></li>
+                                    <li><span class="method get">GET</span><code>/api/users/options</code><em>下拉选项</em></li>
+                                    <li><span class="method post">POST</span><code>/api/users</code><em>新增用户</em></li>
+                                    <li><span class="method put">PUT</span><code>/api/users/:id</code><em>更新用户</em></li>
+                                    <li><span class="method patch">PATCH</span><code>/api/users/:id/status</code><em>启用/禁用</em></li>
+                                    <li><span class="method delete">DELETE</span><code>/api/users/:id</code><em>删除用户</em></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <br><br>
             </div>
         </div>
+
         <div class="layui-footer">
-            <!-- 底部固定区域 -->
-            底部固定区域
+            Hono + Layui 前后端联动示例 · 数据由服务端动态生成与维护
         </div>
     </div>
 
+    <!-- 表格头部工具栏 -->
+    <script type="text/html" id="tableToolbar">
+        <div class="layui-btn-container">
+            <button class="layui-btn layui-btn-sm" lay-event="add">
+                <i class="layui-icon layui-icon-add-1"></i> 新增用户
+            </button>
+            <button class="layui-btn layui-btn-sm layui-btn-danger" lay-event="batchDelete">
+                <i class="layui-icon layui-icon-delete"></i> 批量删除
+            </button>
+            <button class="layui-btn layui-btn-sm layui-btn-primary" lay-event="refresh">
+                <i class="layui-icon layui-icon-refresh"></i> 刷新
+            </button>
+        </div>
+    </script>
+
+    <!-- 行操作按钮 -->
+    <script type="text/html" id="rowToolbar">
+        <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+        <a class="layui-btn layui-btn-xs layui-btn-normal" lay-event="toggle">{{ d.status === 1 ? '禁用' : '启用' }}</a>
+        <a class="layui-btn layui-btn-xs layui-btn-danger" lay-event="del">删除</a>
+    </script>
+
+    <!-- 新增 / 编辑表单 -->
+    <script type="text/html" id="userFormTpl">
+        <form class="layui-form user-form" lay-filter="userForm">
+            <div class="layui-form-item">
+                <label class="layui-form-label">姓名</label>
+                <div class="layui-input-block">
+                    <input type="text" name="name" lay-verify="required" placeholder="请输入姓名"
+                        autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">邮箱</label>
+                <div class="layui-input-block">
+                    <input type="text" name="email" lay-verify="required|email" placeholder="请输入邮箱"
+                        autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">手机号</label>
+                <div class="layui-input-block">
+                    <input type="text" name="phone" lay-verify="required|phone" placeholder="请输入 11 位手机号"
+                        autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <label class="layui-form-label">部门</label>
+                    <div class="layui-input-inline">
+                        <select name="department" lay-verify="required"></select>
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <label class="layui-form-label">角色</label>
+                    <div class="layui-input-inline">
+                        <select name="role" lay-verify="required"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <label class="layui-form-label">状态</label>
+                    <div class="layui-input-inline">
+                        <select name="status">
+                            <option value="1">启用</option>
+                            <option value="0">禁用</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <label class="layui-form-label">评分</label>
+                    <div class="layui-input-inline">
+                        <input type="number" name="score" min="0" max="100" value="60"
+                            class="layui-input" placeholder="0 - 100">
+                    </div>
+                </div>
+            </div>
+            <button type="submit" lay-submit lay-filter="saveUser" class="layui-hide">保存</button>
+        </form>
+    </script>
+
     <script src="//unpkg.com/layui@2.13.3/dist/layui.js"></script>
-    <script src="//unpkg.com/vue@3.5.27/dist/vue.global.prod.js"></script>
-    <script src="//unpkg.com/axios@1.6.5/dist/axios.min.js"></script>
-    <script src="//unpkg.com/jquery@3.7.1/dist/jquery.min.js"></script>
-    <script>
-        const { createApp } = Vue
-
-        const app = createApp({
-            data() {
-                return {
-                    count: 0
-                }
-            },
-            methods: {
-                btn_req() {
-                    let url = '/api/faker'
-                    let params = {}
-                    axios.get(url, params)
-                        .then(res => {
-                            console.log(res)
-                            let code = res.data?.code
-                            let msg = res.data?.msg
-                            let data = res.data?.data
-                            if (code == 200) {
-                                layer.msg(JSON.stringify(data))
-                            } else {
-                                layer.msg(msg)
-                            }
-                        })
-                        .catch(err => {
-                            console.error(err);
-                        })
-                }
-            },
-        })
-
-        app.mount('#app')
-    </script>
-    <script>
-        layui.use(['element', 'layer', 'util'], function () {
-            var element = layui.element;
-            var layer = layui.layer;
-            var util = layui.util;
-            var $ = layui.$;
-
-            //头部事件
-            util.event('lay-header-event', {
-                menuLeft: function (othis) { // 左侧菜单事件
-                    layer.msg('展开左侧菜单的操作', { icon: 0 });
-                },
-                menuRight: function () {  // 右侧菜单事件
-                    layer.open({
-                        type: 1,
-                        title: '更多',
-                        content: '<div style="padding: 15px;">处理右侧面板的操作</div>',
-                        area: ['260px', '100%'],
-                        offset: 'rt', // 右上角
-                        anim: 'slideLeft', // 从右侧抽屉滑出
-                        shadeClose: true,
-                        scrollbar: false
-                    });
-                }
-            });
-        });
-    </script>
+    <script src="/assets/app.js"></script>
 </body>
 
 </html>
