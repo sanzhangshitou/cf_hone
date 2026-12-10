@@ -5,6 +5,10 @@
     "printWidth": 100,
     "trailingComma": "none",
     "arrowParens": "always",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "singleAttributePerLine": false,
     "htmlWhitespaceSensitivity": "ignore",
+    "vueIndentScriptAndStyle": false,
     "endOfLine": "lf"
 }

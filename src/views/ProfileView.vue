@@ -133,7 +133,7 @@ onMounted(loadProfile)
 </script>
 
 <template>
-    <div class="page" v-loading="loading">
+    <div v-loading="loading" class="page">
         <div class="page-header">
             <div>
                 <h2 class="page-title">个人中心</h2>

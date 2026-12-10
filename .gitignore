@@ -1,12 +1,15 @@
 # dependencies
 node_modules/
+.pnpm-store/
 .yarn/
 !.yarn/releases
 !.yarn/plugins
 
 # build output
 dist/
+dist-ssr/
 .wrangler/
+.mf/
 worker-configuration.d.ts
 *.tsbuildinfo
 
@@ -27,16 +30,27 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# test & coverage
+coverage/
+.nyc_output/
+
+# cache
+.cache/
+.vite/
+.eslintcache
+*.local
+
+# merge artifacts
+*.orig
+*.rej
+
 # editor & os
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 !.vscode/launch.json
 !.vscode/*.code-snippets
 .idea/
+.history/
 .DS_Store
 Thumbs.db
-
-# cache & coverage
-.cache/
-coverage/
-.eslintcache

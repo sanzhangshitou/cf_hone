@@ -68,7 +68,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="page" v-loading="loading">
+    <div v-loading="loading" class="page">
         <div class="page-header">
             <div>
                 <h2 class="page-title">工作台</h2>

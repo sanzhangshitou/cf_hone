@@ -6,22 +6,31 @@ import globals from 'globals'
 
 export default defineConfigWithVueTs(
     {
+        name: 'app/ignores',
         ignores: [
             'node_modules/**',
             'dist/**',
+            'dist-ssr/**',
             '.wrangler/**',
+            '.mf/**',
+            'coverage/**',
             'worker-configuration.d.ts',
             'public/**'
         ]
     },
     {
+        name: 'app/js-recommended',
         ...js.configs.recommended,
         files: ['**/*.{js,mjs,cjs}']
     },
-    pluginVue.configs['flat/essential'],
+    pluginVue.configs['flat/recommended'],
     vueTsConfigs.recommended,
     {
+        name: 'app/settings',
         files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
+        linterOptions: {
+            reportUnusedDisableDirectives: 'error'
+        },
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module',
@@ -32,6 +41,16 @@ export default defineConfigWithVueTs(
         },
         rules: {
             'vue/multi-word-component-names': 'off',
+            'vue/block-order': ['error', { order: ['script', 'template', 'style'] }],
+            'vue/component-api-style': ['error', ['script-setup']],
+            'vue/no-unused-refs': 'error',
+            '@typescript-eslint/consistent-type-imports': [
+                'error',
+                {
+                    prefer: 'type-imports',
+                    fixStyle: 'separate-type-imports'
+                }
+            ],
             '@typescript-eslint/no-unused-vars': [
                 'error',
                 {
@@ -39,7 +58,9 @@ export default defineConfigWithVueTs(
                     varsIgnorePattern: '^_',
                     caughtErrors: 'none'
                 }
-            ]
+            ],
+            eqeqeq: ['error', 'always', { null: 'ignore' }],
+            'no-console': ['warn', { allow: ['warn', 'error'] }]
         }
     },
     prettier

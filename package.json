@@ -14,7 +14,7 @@
         "type-check": "vue-tsc --build",
         "typecheck": "npm run type-check",
         "cf-typegen": "wrangler types",
-        "lint": "eslint .",
+        "lint": "eslint . --max-warnings=0",
         "lint:fix": "eslint . --fix",
         "format": "prettier . --write",
         "format:check": "prettier . --check",

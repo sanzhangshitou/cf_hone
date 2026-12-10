@@ -59,7 +59,7 @@ onMounted(loadRoles)
 </script>
 
 <template>
-    <div class="page" v-loading="loading">
+    <div v-loading="loading" class="page">
         <div class="page-header">
             <div>
                 <h2 class="page-title">角色权限</h2>

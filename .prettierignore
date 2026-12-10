@@ -1,6 +1,12 @@
 node_modules/
 dist/
+dist-ssr/
 .wrangler/
+.mf/
+coverage/
+.vite/
 package-lock.json
 worker-configuration.d.ts
+*.tsbuildinfo
+.eslintcache
 public/

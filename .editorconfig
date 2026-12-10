@@ -1,3 +1,4 @@
+# EditorConfig: https://editorconfig.org
 root = true
 
 [*]
@@ -9,14 +10,25 @@ indent_size = 4
 max_line_length = 100
 trim_trailing_whitespace = true
 
+# JS / TS / Vue 使用单引号
+[*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue}]
+quote_type = single
+
 [*.{yml,yaml}]
 indent_size = 2
 
-[*.{js,jsx,ts,tsx}]
-quote_type = single
+# JSON 与 Prettier 保持一致
+[*.{json,jsonc,code-workspace}]
+indent_size = 4
 
+# Markdown 保留原有换行，避免编辑器按行宽折行
 [*.md]
+max_line_length = off
 trim_trailing_whitespace = false
+
+# Windows 脚本保留 CRLF
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
 
 [Makefile]
 indent_style = tab

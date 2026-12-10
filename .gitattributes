@@ -4,15 +4,23 @@
 # 源码与配置
 *.ts text eol=lf
 *.tsx text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf
 *.js text eol=lf
 *.jsx text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.vue text eol=lf
 *.json text eol=lf
 *.jsonc text eol=lf
 *.css text eol=lf
+*.scss text eol=lf
+*.less text eol=lf
 *.html text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+*.toml text eol=lf
 *.sh text eol=lf
 *.svg text eol=lf
 
@@ -28,15 +36,19 @@
 *.jpeg binary
 *.gif binary
 *.webp binary
+*.avif binary
 *.woff binary
 *.woff2 binary
 *.ttf binary
 *.otf binary
 *.eot binary
+*.wasm binary
 *.pdf binary
 *.zip binary
 
 # 生成文件：折叠 diff、标记为生成内容
 package-lock.json linguist-generated=true -diff
-worker-configuration.d.ts linguist-generated=true
-dist/** linguist-generated=true
+worker-configuration.d.ts linguist-generated=true -diff
+*.tsbuildinfo linguist-generated=true -diff
+dist/** linguist-generated=true -diff
+.wrangler/** linguist-generated=true -diff
