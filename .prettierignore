@@ -3,4 +3,4 @@ dist/
 .wrangler/
 package-lock.json
 worker-configuration.d.ts
-public/favicon.ico
+public/

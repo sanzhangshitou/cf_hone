@@ -1,6 +1,6 @@
-# Hono + Layui 用户管理示例
+# Hono + Vue 3 全栈管理后台
 
-基于 **Cloudflare Workers + Hono + Layui** 的前后端联动示例：后端提供用户、角色、日志、设置与个人资料接口，前端使用 Layui 实现动态菜单、工作台、用户 CRUD、角色权限配置、操作日志、系统设置与个人中心。
+基于 **Cloudflare Workers + Hono + Vue 3 + Element Plus + Vite** 的前后端分离示例：后端提供用户、角色、日志、设置与个人资料接口，前端使用 Vue Router + Element Plus 实现登录、动态菜单、工作台、用户 CRUD、角色权限、操作日志、系统设置与个人中心。
 
 ## 快速开始
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-浏览器打开终端输出的地址（默认 `http://127.0.0.1:8787`）。
+浏览器打开终端输出的地址（默认 `http://127.0.0.1:5173`）。
 
 演示账号：`admin` / `admin123`。登录状态、系统设置与业务数据均保存在 Worker 内存中，实例重启后重置。
 
@@ -21,29 +21,61 @@ npm run deploy
 
 | 命令                   | 说明                                       |
 | ---------------------- | ------------------------------------------ |
-| `npm run dev`          | 启动本地开发服务器（Wrangler）             |
+| `npm run dev`          | 启动 Vite + Workers 本地开发服务器         |
+| `npm run build`        | 类型检查并构建前端与 Worker                |
+| `npm run preview`      | 构建后用 Wrangler 本地预览生产产物         |
 | `npm run deploy`       | 构建并部署到 Cloudflare Workers            |
-| `npm run typecheck`    | TypeScript 类型检查                        |
-| `npm run lint`         | ESLint 检查                                |
+| `npm run type-check`   | Vue / Worker TypeScript 类型检查           |
+| `npm run cf-typegen`   | 生成 Cloudflare 绑定类型                   |
+| `npm run lint`         | ESLint 检查（Vue + TS）                    |
 | `npm run lint:fix`     | ESLint 自动修复                            |
 | `npm run format`       | Prettier 格式化                            |
 | `npm run format:check` | Prettier 格式校验                          |
 | `npm run check`        | 类型检查 + ESLint + 格式校验（提交前执行） |
-| `npm run cf-typegen`   | 生成 Cloudflare 绑定类型                   |
 
-代码规范由 ESLint（flat config）与 Prettier 统一，Node 版本见 `.nvmrc`；VS Code 会提示安装 `.vscode/extensions.json` 中的推荐插件。
+Node 版本见 `.nvmrc`；VS Code 会提示安装 `.vscode/extensions.json` 中的 Vue / ESLint / Prettier 插件。
+
+## 项目结构
+
+```txt
+src/                     # Vue 3 前端
+  api/                   # 统一请求封装与接口定义
+  assets/                # 全局样式
+  layouts/               # 管理后台布局（动态菜单、头部、页脚）
+  router/                # 路由与登录守卫
+  stores/                # 登录态、用户信息、站点配置
+  types/                 # 前端 API 类型
+  views/                 # 登录 / 工作台 / 用户 / 角色 / 日志 / 设置 / 个人中心
+  App.vue
+  main.ts
+server/                  # Hono 后端（Cloudflare Worker）
+  index.ts               # Worker 入口、CORS、接口索引
+  store.ts               # 内存数据仓库（用户 / 角色 / 日志 / 设置 / 资料）
+  routes/
+    users.ts             # 用户 CRUD / 统计 / 选项
+    dashboard.ts         # 工作台聚合数据
+    menus.ts             # 动态菜单
+    roles.ts             # 角色与权限
+    logs.ts              # 操作日志
+    settings.ts          # 系统设置
+    profile.ts           # 个人资料 / 密码
+    auth.ts              # 登录 / 退出 / 会话
+    helpers.ts           # 路由公共响应与参数解析
+public/                  # Vite 静态资源（favicon）
+vite.config.ts           # Vite + @cloudflare/vite-plugin
+wrangler.jsonc           # Worker 名称、入口与 SPA 资源回退
+```
 
 ## 功能
 
-- 动态菜单：菜单由 `/api/menus` 返回，顶部导航、侧边栏与视图切换联动，支持 URL hash 定位
+- 登录 / 退出：独立登录页、路由守卫、退出确认
+- 动态菜单：菜单由 `/api/menus` 返回，顶部导航与侧边栏联动，支持折叠
 - 工作台：统计卡片、近 7 天新增趋势、部门分布、最近动态与快捷操作
-- 用户管理：服务端分页、关键词搜索、部门 / 状态筛选、排序、新增 / 编辑、启用 / 禁用、单条 / 批量删除
+- 用户管理：服务端分页、关键词搜索、部门 / 状态筛选、新增 / 编辑、启用 / 禁用、单条 / 批量删除
 - 角色权限：角色用户数统计、权限分组勾选与保存，操作写入日志
-- 操作日志：按关键词 / 类型筛选，支持分页、导出、打印与清空
+- 操作日志：按关键词 / 类型筛选、分页与清空
 - 系统设置：站点名称、默认分页、通知邮箱、页脚文案与功能开关，保存后即时生效
 - 个人中心：查看与修改资料、修改密码，顶部用户信息同步更新
-- 登录 / 退出：退出后弹出登录框，使用演示账号重新登录
-- 统计卡片支持点击跳转到对应用户筛选
 - 数据由 `@faker-js/faker` 在服务端动态生成，保存在 Worker 内存中；实例重启后重置
 
 > 角色权限用于演示配置流程，当前未接入真实鉴权；生产环境可结合 Cloudflare Access / D1 等方案实现。
@@ -82,38 +114,14 @@ npm run deploy
 | POST   | `/api/auth/login`            | 登录，body：`{ "username": "admin", "password": "admin123" }`                       |
 | POST   | `/api/auth/logout`           | 退出登录                                                                            |
 
-用户字段：`name`、`email`、`phone`、`department`、`role`、`status`、`score`。
-
 示例：
 
 ```bash
-curl "http://127.0.0.1:8787/api/users?page=1&limit=10&keyword=技术部&status=1"
+curl "http://127.0.0.1:5173/api/users?page=1&limit=10&keyword=技术部&status=1"
 
-curl -X POST http://127.0.0.1:8787/api/users \
+curl -X POST http://127.0.0.1:5173/api/users \
   -H "Content-Type: application/json" \
   -d '{"name":"张三","email":"zhangsan@example.com","phone":"13800138000","department":"技术部","role":"编辑","status":1,"score":90}'
-```
-
-## 目录结构
-
-```txt
-src/
-  index.ts          # Hono 应用入口、接口索引、健康检查、随机数据
-  store.ts          # 内存数据仓库（用户 / 角色 / 日志 / 设置 / 资料）
-  routes/
-    users.ts        # 用户 CRUD / 统计 / 选项
-    dashboard.ts    # 工作台聚合数据
-    menus.ts        # 动态菜单
-    roles.ts        # 角色与权限
-    logs.ts         # 操作日志
-    settings.ts     # 系统设置
-    profile.ts      # 个人资料 / 密码
-    auth.ts         # 登录 / 退出 / 会话
-    helpers.ts      # 路由公共响应与参数解析
-public/
-  index.html        # Layui 管理页面（多视图）
-  assets/app.js     # 菜单路由、表格、表单、弹窗与接口联动
-  assets/app.css    # 页面样式
 ```
 
 > 说明：示例使用 Worker 内存存储，仅用于演示；生产环境可替换为 D1 / KV / R2 等持久化方案。

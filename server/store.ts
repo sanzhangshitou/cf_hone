@@ -200,7 +200,7 @@ export const LOG_ACTION_OPTIONS = [
 ]
 
 export const TOP_MENUS: MenuItem[] = [
-    { id: 'workbench', title: '工作台', view: 'workbench' },
+    { id: 'dashboard', title: '工作台', view: 'dashboard' },
     { id: 'users', title: '用户管理', view: 'users' },
     { id: 'settings', title: '系统设置', view: 'settings' }
 ]
@@ -209,47 +209,47 @@ export const SIDE_MENUS: MenuGroup[] = [
     {
         id: 'data',
         title: '数据管理',
-        icon: 'layui-icon-console',
+        icon: 'DataLine',
         children: [
-            { id: 'users', title: '用户列表', view: 'users', icon: 'layui-icon-user' },
-            { id: 'roles', title: '角色权限', view: 'roles', icon: 'layui-icon-set' },
-            { id: 'logs', title: '操作日志', view: 'logs', icon: 'layui-icon-log' }
+            { id: 'users', title: '用户列表', view: 'users', icon: 'User' },
+            { id: 'roles', title: '角色权限', view: 'roles', icon: 'Key' },
+            { id: 'logs', title: '操作日志', view: 'logs', icon: 'Document' }
         ]
     },
     {
         id: 'system',
         title: '系统管理',
-        icon: 'layui-icon-set',
+        icon: 'Setting',
         children: [
-            { id: 'workbench', title: '工作台', view: 'workbench', icon: 'layui-icon-home' },
-            { id: 'settings', title: '系统设置', view: 'settings', icon: 'layui-icon-set' },
-            { id: 'profile', title: '个人中心', view: 'profile', icon: 'layui-icon-username' }
+            { id: 'dashboard', title: '工作台', view: 'dashboard', icon: 'HomeFilled' },
+            { id: 'settings', title: '系统设置', view: 'settings', icon: 'Setting' },
+            { id: 'profile', title: '个人中心', view: 'profile', icon: 'UserFilled' }
         ]
     },
     {
         id: 'api',
         title: '接口中心',
-        icon: 'layui-icon-link',
+        icon: 'Link',
         children: [
-            { id: 'api-index', title: '接口索引', url: '/api', icon: 'layui-icon-form' },
-            { id: 'api-users', title: '用户接口', url: '/api/users', icon: 'layui-icon-user' },
+            { id: 'api-index', title: '接口索引', url: '/api', icon: 'Document' },
+            { id: 'api-users', title: '用户接口', url: '/api/users', icon: 'User' },
             {
                 id: 'api-stats',
                 title: '统计数据',
                 url: '/api/users/stats',
-                icon: 'layui-icon-chart'
+                icon: 'Monitor'
             }
         ]
     }
 ]
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-    siteName: 'Hono · Layui Admin',
+    siteName: 'Hono · Vue Admin',
     defaultPageSize: 10,
     enableRegister: true,
     maintenanceMode: false,
     noticeEmail: 'admin@example.com',
-    footerText: 'Hono + Layui 前后端联动示例 · 数据由服务端动态生成与维护'
+    footerText: 'Hono + Vue 3 + Element Plus 前后端分离示例 · 数据由服务端动态生成与维护'
 }
 
 let siteSettings: SiteSettings = { ...DEFAULT_SETTINGS }

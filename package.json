@@ -1,34 +1,49 @@
 {
-    "name": "demo",
+    "name": "hono-vue-admin",
     "private": true,
     "type": "module",
     "license": "MIT",
     "engines": {
-        "node": ">=20.19.0"
+        "node": "^20.19.0 || >=22.12.0"
     },
     "scripts": {
-        "dev": "wrangler dev",
-        "deploy": "wrangler deploy --minify",
-        "cf-typegen": "wrangler types --env-interface CloudflareBindings",
-        "typecheck": "tsc --noEmit",
+        "dev": "vite",
+        "build": "npm run type-check && vite build",
+        "preview": "npm run build && wrangler dev",
+        "deploy": "npm run build && wrangler deploy",
+        "type-check": "vue-tsc --build",
+        "typecheck": "npm run type-check",
+        "cf-typegen": "wrangler types",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "format": "prettier . --write",
         "format:check": "prettier . --check",
-        "check": "npm run typecheck && npm run lint && npm run format:check"
+        "check": "npm run type-check && npm run lint && npm run format:check"
     },
     "dependencies": {
-        "hono": "^4.11.5"
+        "@element-plus/icons-vue": "^2.3.2",
+        "@faker-js/faker": "^10.2.0",
+        "element-plus": "^2.14.9",
+        "hono": "^4.11.5",
+        "vue": "^3.5.47",
+        "vue-router": "^4.6.5"
     },
     "devDependencies": {
+        "@cloudflare/vite-plugin": "^1.72.1",
         "@eslint/js": "^10.0.1",
-        "@faker-js/faker": "^10.2.0",
+        "@tsconfig/node24": "^24.0.5",
+        "@types/node": "^24.13.4",
+        "@vitejs/plugin-vue": "^6.1.1",
+        "@vue/eslint-config-typescript": "^14.9.0",
+        "@vue/tsconfig": "^0.9.1",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-vue": "^10.13.0",
         "globals": "^17.15.0",
         "prettier": "^3.10.2",
-        "typescript": "^5.9.3",
-        "typescript-eslint": "^8.75.0",
-        "wrangler": "^4.4.0"
+        "typescript": "~5.9.3",
+        "vite": "^8.4.2",
+        "vue-tsc": "^3.4.1",
+        "wrangler": "^4.172.0"
     }
 }

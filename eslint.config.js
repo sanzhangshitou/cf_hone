@@ -1,16 +1,27 @@
 import js from '@eslint/js'
+import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
 import prettier from 'eslint-config-prettier'
+import pluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
-import tseslint from 'typescript-eslint'
 
-export default tseslint.config(
+export default defineConfigWithVueTs(
     {
-        ignores: ['node_modules/**', 'dist/**', '.wrangler/**', 'worker-configuration.d.ts']
+        ignores: [
+            'node_modules/**',
+            'dist/**',
+            '.wrangler/**',
+            'worker-configuration.d.ts',
+            'public/**'
+        ]
     },
-    js.configs.recommended,
-    ...tseslint.configs.recommended,
     {
-        files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
+        ...js.configs.recommended,
+        files: ['**/*.{js,mjs,cjs}']
+    },
+    pluginVue.configs['flat/essential'],
+    vueTsConfigs.recommended,
+    {
+        files: ['**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module',
@@ -20,6 +31,7 @@ export default tseslint.config(
             }
         },
         rules: {
+            'vue/multi-word-component-names': 'off',
             '@typescript-eslint/no-unused-vars': [
                 'error',
                 {
@@ -28,16 +40,6 @@ export default tseslint.config(
                     caughtErrors: 'none'
                 }
             ]
-        }
-    },
-    {
-        files: ['public/assets/**/*.js'],
-        languageOptions: {
-            sourceType: 'script',
-            globals: {
-                ...globals.browser,
-                layui: 'readonly'
-            }
         }
     },
     prettier
