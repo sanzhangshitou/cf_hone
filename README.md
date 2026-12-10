@@ -66,6 +66,13 @@ vite.config.ts           # Vite + @cloudflare/vite-plugin
 wrangler.jsonc           # Worker 名称、入口与 SPA 资源回退
 ```
 
+## 构建与分包
+
+- 所有页面路由均使用动态 `import()` 懒加载
+- Element Plus 通过 `unplugin-vue-components` 按需引入组件与样式，不再全量注册
+- 构建时统一拆分 `vue-vendor`、`element-plus-vendor`、`vendor` 与各业务页面 chunk
+- `ElMessage` / `ElMessageBox` / `v-loading` 所需样式已按需显式引入
+
 ## 功能
 
 - 登录 / 退出：独立登录页、路由守卫、退出确认
